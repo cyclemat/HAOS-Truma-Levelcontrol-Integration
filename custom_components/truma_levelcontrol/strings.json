@@ -3,25 +3,25 @@
     "flow_title": "{name}",
     "step": {
       "bluetooth_confirm": {
-        "title": "Truma LevelControl hinzufügen",
-        "description": "Gerät „{name}“ ({address}) wurde gefunden. Möchtest du es hinzufügen?",
+        "title": "Add Truma LevelControl",
+        "description": "Found device \"{name}\" ({address}). Do you want to add it?",
         "data": { "name": "Name" }
       },
       "user": {
-        "title": "Truma LevelControl manuell hinzufügen",
-        "description": "Gib die Bluetooth-MAC-Adresse des Sensors ein.",
-        "data": { "address": "MAC-Adresse", "name": "Name" }
+        "title": "Add Truma LevelControl manually",
+        "description": "Enter the sensor's Bluetooth MAC address.",
+        "data": { "address": "MAC address", "name": "Name" }
       }
     },
     "abort": {
-      "already_configured": "Dieses Gerät ist bereits eingerichtet."
+      "already_configured": "This device is already configured."
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "Einstellungen",
-        "data": { "poll_interval": "Messintervall (Sekunden)" }
+        "title": "Settings",
+        "data": { "poll_interval": "Measurement interval (seconds)" }
       }
     }
   }

@@ -70,9 +70,16 @@ Plus a **button** entity to trigger a fresh measurement at any time.
 
 ### Option A — HACS (recommended)
 
-1. In HACS, add this repository as a **custom repository** (type: *Integration*).
-2. Install **Truma LevelControl**.
+[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=cyclemat&repository=HAOS-Truma-Levelcontrol-Integration&category=integration)
+
+1. Click the button above – or in HACS open the **⋮ menu → Custom repositories**, paste
+   `https://github.com/cyclemat/HAOS-Truma-Levelcontrol-Integration` and choose type **Integration**.
+2. Search for **Truma LevelControl** in HACS and click **Download**.
 3. Restart Home Assistant.
+
+> 🇩🇪 **Kurz auf Deutsch:** Knopf oben anklicken – oder in HACS **⋮ → Benutzerdefinierte Repositories**,
+> die Adresse oben einfügen, Typ **Integration** wählen. Dann **Truma LevelControl** herunterladen und
+> Home Assistant neu starten.
 
 ### Option B — Manual
 
