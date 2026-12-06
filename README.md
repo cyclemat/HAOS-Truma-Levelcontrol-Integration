@@ -53,16 +53,17 @@ Benefits:
 
 ## 📊 Sensors
 
-| Entity | Description | Unit |
-|--------|-------------|------|
-| Füllstand | Gas fill level | % |
-| Gasmenge | Gas amount | kg |
-| Batterie | Sensor battery | % |
-| Temperatur | Sensor temperature | °C |
-| Messqualität | Measurement quality | 0–3 |
-| Zuletzt gelesen | Timestamp of last successful read | — |
+| Entity (English) | Entität (Deutsch) | Description | Unit |
+|------------------|-------------------|-------------|------|
+| Fill level | Füllstand | Gas fill level | % |
+| Gas amount | Gasmenge | Gas amount | kg |
+| Battery | Batterie | Sensor battery | % |
+| Temperature | Temperatur | Sensor temperature | °C |
+| Measurement quality | Messqualität | Measurement quality | 0–3 |
+| Last read | Zuletzt gelesen | Timestamp of last successful read | — |
 
-Plus a **button** entity to trigger a fresh measurement at any time.
+Plus a **button** entity (*Measure now* / *Messung auslösen*) to trigger a fresh measurement at any time.
+Entity names follow the language set in Home Assistant (English or German).
 
 ---
 

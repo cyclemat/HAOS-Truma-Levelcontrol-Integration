@@ -25,18 +25,18 @@ from .const import DOMAIN
 from .coordinator import TrumaCoordinator
 from .truma import TrumaReading
 
-# key, label, unit, device_class, state_class, icon, getter
+# key (= translation key), unit, device_class, state_class, icon, getter
 _DESCRIPTIONS: list[tuple] = [
-    ("fill_level", "Füllstand", PERCENTAGE, None,
+    ("fill_level", PERCENTAGE, None,
      SensorStateClass.MEASUREMENT, "mdi:gauge", lambda r: r.percent),
-    ("gas_amount", "Gasmenge", UnitOfMass.KILOGRAMS, SensorDeviceClass.WEIGHT,
+    ("gas_amount", UnitOfMass.KILOGRAMS, SensorDeviceClass.WEIGHT,
      SensorStateClass.MEASUREMENT, "mdi:propane-tank", lambda r: round(r.kg, 2)),
-    ("battery", "Batterie", PERCENTAGE, SensorDeviceClass.BATTERY,
+    ("battery", PERCENTAGE, SensorDeviceClass.BATTERY,
      SensorStateClass.MEASUREMENT, None, lambda r: r.battery),
-    ("temperature", "Temperatur", UnitOfTemperature.CELSIUS,
+    ("temperature", UnitOfTemperature.CELSIUS,
      SensorDeviceClass.TEMPERATURE, SensorStateClass.MEASUREMENT, None,
      lambda r: r.temperature),
-    ("quality", "Messqualität", None, None,
+    ("quality", None, None,
      SensorStateClass.MEASUREMENT, "mdi:signal", lambda r: r.quality),
 ]
 
@@ -59,6 +59,8 @@ async def async_setup_entry(
 
 
 class _BaseEntity(CoordinatorEntity[TrumaCoordinator]):
+    _attr_has_entity_name = True
+
     def __init__(self, coordinator: TrumaCoordinator, address: str, name_prefix: str) -> None:
         super().__init__(coordinator)
         self._address = address.upper()
@@ -75,9 +77,9 @@ class TrumaSensor(_BaseEntity, SensorEntity):
 
     def __init__(self, coordinator, address, name_prefix, desc) -> None:
         super().__init__(coordinator, address, name_prefix)
-        key, label, unit, dev_class, state_class, icon, getter = desc
+        key, unit, dev_class, state_class, icon, getter = desc
         self._getter: Callable[[TrumaReading], object] = getter
-        self._attr_name = f"{name_prefix} {label}"
+        self._attr_translation_key = key
         self._attr_unique_id = f"{self._address}_{key}"
         self._attr_native_unit_of_measurement = unit
         self._attr_device_class = dev_class
@@ -102,10 +104,10 @@ class TrumaLastSeenSensor(_BaseEntity, SensorEntity):
 
     _attr_device_class = SensorDeviceClass.TIMESTAMP
     _attr_icon = "mdi:clock-check-outline"
+    _attr_translation_key = "last_seen"
 
     def __init__(self, coordinator, address, name_prefix) -> None:
         super().__init__(coordinator, address, name_prefix)
-        self._attr_name = f"{name_prefix} Zuletzt gelesen"
         self._attr_unique_id = f"{self._address}_last_seen"
 
     @property

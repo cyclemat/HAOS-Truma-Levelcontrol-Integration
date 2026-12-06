@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.3
+
+### Verbessert / Improved
+- Namen der Sensoren und des Knopfs sind jetzt übersetzt: Englisch oder Deutsch, je nach Sprache in Home Assistant.
+  Bestehende Entitäts-IDs bleiben unverändert.
+  Sensor and button names are now translated: English or German, following the Home Assistant language.
+  Existing entity IDs stay the same.
+
 ## 2.0.2
 
 ### Behoben / Fixed

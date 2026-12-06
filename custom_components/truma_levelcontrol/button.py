@@ -28,11 +28,12 @@ class TrumaMeasureButton(ButtonEntity):
     """Press to take a fresh measurement now."""
 
     _attr_icon = "mdi:refresh"
+    _attr_has_entity_name = True
+    _attr_translation_key = "measure_now"
 
     def __init__(self, coordinator: TrumaCoordinator, address: str, name_prefix: str) -> None:
         self._coordinator = coordinator
         self._address = address.upper()
-        self._attr_name = f"{name_prefix} Messung auslösen"
         self._attr_unique_id = f"{self._address}_measure_now"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, self._address)},
