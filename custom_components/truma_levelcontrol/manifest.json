@@ -2,7 +2,8 @@
   "domain": "truma_levelcontrol",
   "name": "Truma LevelControl",
   "version": "2.0.1",
-  "documentation": "https://github.com/local/truma_levelcontrol",
+  "documentation": "https://github.com/cyclemat/HAOS-Truma-Levelcontrol-Integration",
+  "issue_tracker": "https://github.com/cyclemat/HAOS-Truma-Levelcontrol-Integration/issues",
   "config_flow": true,
   "requirements": [
     "bleak>=0.21.0",
@@ -22,6 +23,8 @@
       "service_uuid": "22bfa601-6afe-4cc5-b3ff-3e140baedeb6"
     }
   ],
-  "codeowners": [],
+  "codeowners": [
+    "@cyclemat"
+  ],
   "iot_class": "local_polling"
 }
